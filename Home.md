@@ -6,6 +6,7 @@ Welcome to the Renault-BT wiki!
 * Audio module (WM8804)
 TODO: diagram; description of the main components
 TODO: describing how the audio is transmitted between BTmodule and WM8804 including the settings (diagrams for the data transmission can be used from WM8804 datasheet)
+![Architecture](https://github.com/lengyela89/Renault-BT/blob/master/Docs/Components.svg)
 
 # Configuration of WM8804
 The configuration of WM8804 module is done during the startup of the system by the STM32 module via I2C interface. The following changes are made on the default settings:
