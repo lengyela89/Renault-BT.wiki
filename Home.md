@@ -5,6 +5,8 @@ In the followings the main components of the RenaultBT module will be described 
 The system consists of three main components: the **_head unit_**, the **_audio source_** and the **_RenaultBT module_**. The purpose of the _RenaultBT module_ is to provide the possibility for the users to play audio via Bluetooth (using the A2DP profile) from such a device (_audio source_) which supports that using the built-in head unit in the car as an amplifier.<br/><br/>
 TODO: diagram; description of the main components: shortly describe how it works (cdc emulation, audio transmission between the module and head unit, a2dp capable devices)<br/>
 TODO: describing how the audio is transmitted between BTmodule and WM8804 including the settings (diagrams for the data transmission can be used from WM8804 datasheet)<br/>
+TODO: audio transmission<br/>
+TODO: CDC emulator<br/>
 ![Architecture](https://github.com/lengyela89/Renault-BT/blob/master/Docs/Components.svg)<br/>
 The RenaultBT module consists of the following main components (as it is also depicted on the diagram above with used interfaces between them):
 * Controller (STM32F103)
