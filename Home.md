@@ -5,7 +5,7 @@ The purpose of the _RenaultBT module_ is to provide the possibility for the user
 
 ## Basics
 The built-in head unit (HU) is only extendable by a CD Changer unit (CDC), which is handled as a controllable external audio source. The CD Changer provides an interface (!NAME) which is used by the head unit to retrieve information (available CDs, current track, current position in track, etc.) or to control the device (change CD, select track, play, pause, etc.). On the other hand, the head unit provides an interface (S/PDIF), via which the CD Changer is able to transmit digital audio to it. When the CD Changer is selected as an audio source, the head unit acts as a control interface for that and an amplifier for the received audio (including D/A conversation as well).
-TODO: simplified diagram for CDC
+![HU_CDC](https://github.com/lengyela89/Renault-BT/blob/master/Docs/HU_CDC.svg)<br/>
 
 ## The ReanultBT module
 Since the built-in head unit is only able to use a CD Changer as an external audio source, the basic idea behind this project is to create a module which can act as a CDC unit and which is able to transmit audio using the S/PDIF interface from an A2DP capable bluetooth device. In the followings the main components of the RenaultBT module will be described in details with the used interfaces for the communication with the HU or for the audio transmission. The architecture of the whole system is depicted on the diagram below including the main internal components of the module.<br/><br/>
