@@ -9,17 +9,18 @@ The built-in head unit (HU) is only extendable by a CD Changer unit (CDC), which
 
 ## The ReanultBT module
 Since the built-in head unit is only able to use a CD Changer as an external audio source, the basic idea behind this project is to create a module which can act as a CDC unit and which is able to transmit audio using the S/PDIF interface from an A2DP capable bluetooth device to the head unit. In the followings the main components of the RenaultBT module will be described in details with the used interfaces for the communication with the HU or for the audio transmission. The architecture of the whole system is depicted on the diagram below including the main internal components of the module.<br/><br/>
-The system consists of three main components: the **_head unit_**, the **_audio source_** and the **_RenaultBT module_**.
+The system consists of three main components: the **_head unit_**, the **_audio source_** and the **_RenaultBT module_**. In this configuration, the _head unit_ is used as a control interface for the CDC unit and it also used as a D/A converter and amplifier for the received audio signal. The _RenaultBT_ module acts as a CD Changer unit towards the head unit: it provides the retrieved information, accepts the command requests and transmits audio from the _audio source_ to the _head unit_. So that, from the HU's point of view, the _RenaultBT_ module behaves as if it were a CDC unit, but it transmits audio from a bluetooth device (using the A2DP profile) to the _head unit_ on the _S/PDIF_ interface.
 
 TODO: diagram; description of the main components: shortly describe how it works (cdc emulation, audio transmission between the module and head unit, a2dp capable devices)<br/>
 TODO: describing how the audio is transmitted between BTmodule and WM8804 including the settings (diagrams for the data transmission can be used from WM8804 datasheet)<br/>
 TODO: audio transmission<br/>
 TODO: CDC emulator<br/>
 ![Architecture](https://github.com/lengyela89/Renault-BT/blob/master/Docs/Components.svg)<br/>
-The RenaultBT module consists of the following main components (as it is also depicted on the diagram above with used interfaces between them):
-* Controller (STM32F103)
-* Bluetooth module (CSRA64215)
-* Audio module (WM8804)
+The _RenaultBT_ module consists of the following main components (as it is also depicted on the diagram above with used interfaces between them):
+* Controller (STM32F103),
+* Bluetooth module (CSRA64215),
+* Audio module (WM8804).
+Based on their responsibilities, these components can be organized into two groups: on one hand, they must emulate the CD Changer unit, while on the other hand they must transmit audio from a bluetooth _audio source_ to the head unit on the _S/PDIF_ interface. As it can be seen on the diagram, the _ICDChanger_ interface is provided by the _Controller_ module, thus it does the CDC emulation towards the _head unit_. Besides this, it also responsible for the initial configuration of the _AudioModule_ on startup using the _IAMConfiguration_ interface. The _BTModule_ and _AudioModule_ is responsible for the audio transmission between the audio source (A2DP capable bluetooth device) and the _head unit_. The _BTModule_ receives audio from the connected bluetooth device and provides it on its _I2S_ output interface to the _AudioModule_. The _AudioModule_ converts the incoming audio stream and provides it on its _S/PDIF_ output interface towards the head unit. The details on the audio transmission and the configuration of the _BTModule_ and _AudioModule_ can be found here.TODO.<br/><br/>
 
 # Configuration of WM8804
 The configuration of WM8804 module is done during the startup of the system by the STM32 module via I2C interface. The following changes are made on the default settings:
