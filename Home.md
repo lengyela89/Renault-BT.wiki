@@ -8,7 +8,7 @@ The built-in head unit (HU) is only extendable by a CD Changer unit (CDC), which
 ![HU_CDC](https://github.com/lengyela89/Renault-BT/blob/master/Docs/HU_CDC.svg)<br/>
 
 ## The ReanultBT module
-Since the built-in head unit is only able to use a CD Changer as an external audio source, the basic idea behind this project is to create a module which can act as a CDC unit and which is able to transmit audio using the S/PDIF interface to the head unit from an A2DP capable bluetooth device. In the followings the main components of the RenaultBT module will be described in details with the used interfaces for the communication with the HU or for the audio transmission. The architecture of the whole system is depicted on the diagram below including the main internal components of the module.<br/><br/>
+Since the built-in head unit is only able to use a CD Changer as an external audio source, the basic idea behind this project is to create a module which can act as a CDC unit and which is able to transmit audio using the S/PDIF interface from an A2DP capable bluetooth device to the head unit. In the followings the main components of the RenaultBT module will be described in details with the used interfaces for the communication with the HU or for the audio transmission. The architecture of the whole system is depicted on the diagram below including the main internal components of the module.<br/><br/>
 The system consists of three main components: the **_head unit_**, the **_audio source_** and the **_RenaultBT module_**.
 
 TODO: diagram; description of the main components: shortly describe how it works (cdc emulation, audio transmission between the module and head unit, a2dp capable devices)<br/>
