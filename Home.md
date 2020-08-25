@@ -33,6 +33,8 @@ Details of the transmission:
 - parity: even
 - stop bits: 1 bit
 
+![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/HU_CDC_InterfaceAdapter-HU_CDC_InterfaceAdapter.svg)
+
 ## Software interface (communication protocol)
 TODO: the description of the protocol goes here
 
