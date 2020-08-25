@@ -20,6 +20,7 @@ The _RenaultBT_ module consists of the following main components (as it is also 
 Based on their responsibilities, these components can be organized into two groups: on one hand, they must emulate the CD Changer unit, while on the other hand they must transmit audio from a bluetooth _audio source_ to the head unit on the _S/PDIF_ interface. As it can be seen on the diagram, the _ICDChanger_ interface is provided by the _Controller_ module, thus it does the CDC emulation towards the _head unit_ (details can be found [here](#CDC-emulation)) which also includes the accepting and processing of control commands (next/previous track, play/pause, etc.) received from the HU. Besides these, it is also responsible for the initial configuration of the _AudioModule_ on startup using the _IAMConfiguration_ interface. The _BTModule_ and _AudioModule_ is responsible for the audio transmission between the audio source (A2DP capable bluetooth device) and the _head unit_. The _BTModule_ receives audio from the connected bluetooth device and provides it on its _I2S_ output interface to the _AudioModule_. The _AudioModule_ converts the incoming audio stream and provides it on its _S/PDIF_ output interface towards the head unit. The details on the audio transmission and the configuration of the _BTModule_ and _AudioModule_ can be found [here](#Audio-transmission).<br/><br/>
 
 # CDC emulation
+_Used sources: [TLCDCEmu project](http://tlcdcemu.sourceforge.net/protocol.html), [MeganeBT Project](https://github.com/Tomasz-Mankowski/MeganeBT)_
 ## Hardware interface
 On hardware level, the head-unit and the Renault-BT module (CDC emulator) are connected to each other using UART. In case of the head unit, logic one is signaled by about 1V, while logic zero is signaled by about 12V on the Rx/Tx pins of the head unit. These signals are transformed by the _HU_CDC_InterfaceAdapter_ hardware component to be connectable to the controller's UART interface according to the following:
 - logic zero (from the head unit) is signaled by about 0V to the controller;
@@ -31,8 +32,9 @@ Details of the transmission:
 - baud rate: 9600 bps
 - word length: 8 bits
 - parity: even
-- stop bits: 1 bit
+- stop bits: 1 bit <br/>
 
+Schematic:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/HU_CDC_InterfaceAdapter-HU_CDC_InterfaceAdapter.svg)
 
 ## Software interface (communication protocol)
