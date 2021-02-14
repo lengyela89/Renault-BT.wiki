@@ -38,7 +38,39 @@ Schematic:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/HU_CDC_InterfaceAdapter-HU_CDC_InterfaceAdapter.svg)
 
 ## Software interface (communication protocol)
-TODO: the description of the protocol goes here
+This chapter describes the communication protocol between the head-unit and the _RenaultBT_ module. Basically, there are two types
+ of messages which are used during the communication: the _fragment (FRG)_ and the _acknowledgement (ACK)_ (the structure of these messages is described
+ [here](http://tlcdcemu.sourceforge.net/protocol.html) in more details). The basic rules of the communication are the followings:
+
+- the ID of a _fragment_ must be
+  - zero (0), if it is the first sent fragment
+  - the ID of the last sent _fragment_ increased by one (except in case of _fast retry_, see below)
+  - zero (0), if the ID of the last sent fragment is 255 (the ID field is 1 byte long and must wrap around when it reaches its maximal value)
+- if a _fragment_ is received, an _ACK_ must be sent within 50ms
+- if a _fragment_ cannot be sent from the _RenaultBT_ module because of some low-level communication error, or an _ACK_ is not received within 50ms,
+ the same fragment (with the same ID) must be resent immediately (at most 2 more times) - this is the so-called _fast retry_
+- if the _fast retry_ cannot solve the problem, the fragment must be resent after 1000ms with an increased ID (at most 2 more times) - this is
+ the so-called _periodic retry_
+- if the _periodic retry_ cannot solve the problem, it is handled as a _communication error_.
+
+From the perspective of the communication, the _CDC Emulation_ can be divided into the following main parts: _booting_, _standby_ and _playing_. The following diagram depicts the main states of the _emulator_ and the transitions between them using a simplified state-machine diagram. As it can be seen, the _emulator_ has the following main states: _NotConfigured_, _Configured_, _Booting_, _Standby_, _Playing_ and _Error_. From these, the _NotConfigured_ and _Configured_ states are used to indicate whether the _emulator_ is ready to start (all the used hardware interfaces are configured successfully) or not, thus these are not relevant in terms of the communication.
+
+![CDCEmulator_SM_Simplified](https://github.com/lengyela89/Renault-BT/blob/master/Docs/CDCEmulation_SwInterface-CDCEmulator_SM.svg)
+
+The _Booting_ composite state is used to indicate that the emulator is doing its booting process. The diagram below depicts the exact sequence of the messages between the HU and the CDC Emulator during the booting process. At the end of this sequence if a _HU_ON_MSG_ is received within the defined timeout (currently it is 2 secs) from the HU, the booting is finished successfully and the emulator switches to the next state (_Standby_); otherwise, in case of timeout or any permanent communication error during the process the emulator switches to _Error_ state.
+
+![CDCEmulator_Booting_SEQ](https://github.com/lengyela89/Renault-BT/blob/master/Docs/CDCEmulation_SwInterface-Booting_SEQ.svg)
+
+In the _Standby_ state the system does not play any audio, it only sends status messages (_STATUS_MSG_) in every second to the HU and _CD summary message_ (_CD_SUMMARY_MSG_) if it's requested by the HU. The _status message_ is used to give information on the current state of the CD (e.g. ready, paused, playing, etc.) and the tray (e.g. loading, ready, unloading, etc.) and the selected CD. The _CD summary message_ is used to give information for the head-unit on the currently selected CD (e.g. total number of tracks, total running time). As it can be seen, this state is used in those cases when the booting process is finished successfully and playing has not been started yet or playing has already been started but it is paused (_PAUSE_MSG_) or stopped (_STOP_PLAY_MSG_). The _emulator_ switches from _Standby_ to _Playing_ state only, if it receives the _start play_ message (_START_PLAY_MSG_) from the head-unit.
+
+//TODO
+Within the status message the following information is sent: CD state - NO_CD_LOADED, Tray state - CD_READY, CD number - 01. Within the CD summary message the following information is sent: Total number of Tracks on CD - 16, Total Running Time of CD (HH:MM:SS) - 01:00:00. 
+
+![CDCEmulator_Standby_SM](https://github.com/lengyela89/Renault-BT/blob/master/Docs/CDCEmulation_SwInterface-Standby_SM.svg)
+ 
+The _Playing_ state indicates that the CDC is currently playing audio to the head-unit. In this state, a _playing_ message (_PLAYING_MSG_) is sent to the head-unit in every second, which contains the following information: Track number - 01, CD Time (hour) - 01, CD Time (minutes) - 00, CD Time (second) - 00, CD Time sector - 00, Track Time (hour) - 00, Track Time (minute) - 00, Track Time (second) - 00, CD Time sector - 00. Basically, this message is used to inform the head-unit about the current position of the playing, but it is not used in this project. From this state, the _emulator_ can switch to _Standby_ state if it receives a _stop play_ (_STOP_PLAY_MSG_) or _pause_ (_PAUSE_MSG_) message from the HU.
+
+![CDCEmulator_Playing_SM](https://github.com/lengyela89/Renault-BT/blob/master/Docs/CDCEmulation_SwInterface-Playing_SM.svg)
 
 # Audio transmission
 TODO: the description of the audio transmission goes here
