@@ -63,14 +63,18 @@ The _Booting_ composite state is used to indicate that the emulator is doing its
 
 In the _Standby_ state the system does not play any audio, it only sends status messages (_STATUS_MSG_) in every second to the HU and _CD summary message_ (_CD_SUMMARY_MSG_) if it's requested by the HU. The _status message_ is used to give information on the current state of the CD (e.g. ready, paused, playing, etc.) and the tray (e.g. loading, ready, unloading, etc.) and the selected CD. The _CD summary message_ is used to give information for the head-unit on the currently selected CD (e.g. total number of tracks, total running time). As it can be seen, this state is used in those cases when the booting process is finished successfully and playing has not been started yet or playing has already been started but it is paused (_PAUSE_MSG_) or stopped (_STOP_PLAY_MSG_). The _emulator_ switches from _Standby_ to _Playing_ state only, if it receives the _start play_ message (_START_PLAY_MSG_) from the head-unit.
 
-//TODO
-Within the status message the following information is sent: CD state - NO_CD_LOADED, Tray state - CD_READY, CD number - 01. Within the CD summary message the following information is sent: Total number of Tracks on CD - 16, Total Running Time of CD (HH:MM:SS) - 01:00:00. 
-
 ![CDCEmulator_Standby_SM](https://github.com/lengyela89/Renault-BT/blob/master/Docs/CDCEmulation_SwInterface-Standby_SM.svg)
  
-The _Playing_ state indicates that the CDC is currently playing audio to the head-unit. In this state, a _playing_ message (_PLAYING_MSG_) is sent to the head-unit in every second, which contains the following information: Track number - 01, CD Time (hour) - 01, CD Time (minutes) - 00, CD Time (second) - 00, CD Time sector - 00, Track Time (hour) - 00, Track Time (minute) - 00, Track Time (second) - 00, CD Time sector - 00. Basically, this message is used to inform the head-unit about the current position of the playing, but it is not used in this project. From this state, the _emulator_ can switch to _Standby_ state if it receives a _stop play_ (_STOP_PLAY_MSG_) or _pause_ (_PAUSE_MSG_) message from the HU.
+The _Playing_ state indicates that the _RenaultBt module_ is currently playing audio to the head-unit. In this state, a _playing_ message (_PLAYING_MSG_) is sent to the head-unit in every second, which is used to inform the head-unit about the current position of the playing (e.g. track number, total running time of the CD, position within the current track HH:MM:SS, etc.). From this state, the _emulator_ can switch to _Standby_ state if it receives a _stop play_ (_STOP_PLAY_MSG_) or _pause_ (_PAUSE_MSG_) message from the HU.
 
 ![CDCEmulator_Playing_SM](https://github.com/lengyela89/Renault-BT/blob/master/Docs/CDCEmulation_SwInterface-Playing_SM.svg)
+
+### Used messages
+|Name|ID|Description|Values|
+|----|--|-----------|------|
+| Status message | STATUS_MSG | Used to give information on the current state of the CD (e.g. ready, paused, playing, etc.) and the tray (e.g. loading, ready, unloading, etc.) and the selected CD |CD state - NO_CD_LOADED, Tray state - CD_READY, CD number - 01|
+| CD summary | CD_SUMMARY_MSG | Used to give information for the head-unit on the currently selected CD (e.g. total number of tracks, total running time) | Total number of Tracks on CD - 16, Total Running Time of CD (HH:MM:SS) - 01:00:00 |
+| Playing | PLAYING_MSG | Used to inform the head-unit about the current position of the playing | Track number - 01, CD Time (hour) - 01, CD Time (minutes) - 00, CD Time (second) - 00, CD Time sector - 00, Track Time (hour) - 00, Track Time (minute) - 00, Track Time (second) - 00, CD Time sector - 00 |
 
 # Audio transmission
 TODO: the description of the audio transmission goes here
