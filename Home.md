@@ -69,12 +69,24 @@ The _Playing_ state indicates that the _RenaultBt module_ is currently playing a
 
 ![CDCEmulator_Playing_SM](https://github.com/lengyela89/Renault-BT/blob/master/Docs/CDCEmulation_SwInterface-Playing_SM.svg)
 
+TODO: error handling
+
 ### Used messages
 |Name|ID|Description|Values|
 |----|--|-----------|------|
+| Booting | BOOTING_MSG | TODO | TODO |
+| Boot OK| BOOTING_OK_MSG | TODO | TODO |
+| Tray status | TRAY_STATUS_MSG | TODO | TODO |
+| Random status| RANDOM_STATUS_MSG | TODO | TODO |
 | Status message | STATUS_MSG | Used to give information on the current state of the CD (e.g. ready, paused, playing, etc.) and the tray (e.g. loading, ready, unloading, etc.) and the selected CD |CD state - NO_CD_LOADED, Tray state - CD_READY, CD number - 01|
 | CD summary | CD_SUMMARY_MSG | Used to give information for the head-unit on the currently selected CD (e.g. total number of tracks, total running time) | Total number of Tracks on CD - 16, Total Running Time of CD (HH:MM:SS) - 01:00:00 |
 | Playing | PLAYING_MSG | Used to inform the head-unit about the current position of the playing | Track number - 01, CD Time (hour) - 01, CD Time (minutes) - 00, CD Time (second) - 00, CD Time sector - 00, Track Time (hour) - 00, Track Time (minute) - 00, Track Time (second) - 00, CD Time sector - 00 |
+| | | | |
+| Head-unit ON | HU_ON_MSG | TODO | TODO |
+| Request CD info | REQUEST_CD_INFO_MSG | TODO | TODO |
+| Start play | START_PLAY_MSG | TODO | TODO |
+| Stop play | STOP_PLAY_MSG | TODO | TODO |
+| Pause | PAUSE_MSG | TODO | TODO |
 
 # Audio transmission
 TODO: the description of the audio transmission goes here
