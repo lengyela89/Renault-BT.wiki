@@ -74,19 +74,19 @@ The _Error_ state is used to indicate that some error occurred during the operat
 ### Used messages
 |Name|ID|Description|Values|
 |----|--|-----------|------|
-| Booting | BOOTING_MSG | Used to indicate that the booting process has been started on the CDC/Emulator. | - (0x60 0x06) |
-| Boot OK| BOOTING_OK_MSG | Used to indicate that the booting process finished successfully. | - (0x00 0x25) |
-| Tray status | TRAY_STATUS_MSG | Used to inform the HU about the current state of the tray. | CD state - PLAYING, CD number - 01, CD bitmap - 0xFCh (6/6 CDs are present) |
+| Booting | BOOTING_MSG | Used to indicate that the booting process has been started on the CDC/Emulator. | (0x60 0x06) |
+| Boot OK| BOOTING_OK_MSG | Used to indicate that the booting process finished successfully. | (0x00 0x25) |
+| Tray status | TRAY_STATUS_MSG | Used to inform the HU about the current state of the tray. | CD state: PLAYING, CD number: 01, CD bitmap: 0xFCh (6/6 CDs are present) |
 | Random status| RANDOM_STATUS_MSG | Used to inform the HU about the _random status_. | Random is OFF. |
-| Status message | STATUS_MSG | Used to give information about the current state of the CD (e.g. ready, paused, playing, etc.) and the tray (e.g. loading, ready, unloading, etc.) and the selected CD |CD state - NO_CD_LOADED, Tray state - CD_READY, CD number - 01|
-| CD summary | CD_SUMMARY_MSG | Used to give information for the head-unit on the currently selected CD (e.g. total number of tracks, total running time) | Total number of Tracks on CD - 16, Total Running Time of CD (HH:MM:SS) - 01:00:00 |
-| Playing | PLAYING_MSG | Used to inform the head-unit about the current position of the playing | Track number - 01, CD Time (hour) - 01, CD Time (minutes) - 00, CD Time (second) - 00, CD Time sector - 00, Track Time (hour) - 00, Track Time (minute) - 00, Track Time (second) - 00, CD Time sector - 00 |
+| Status message | STATUS_MSG | Used to give information about the current state of the CD (e.g. ready, paused, playing, etc.) and the tray (e.g. loading, ready, unloading, etc.) and the selected CD | CD state: NO_CD_LOADED, Tray state: CD_READY, CD number: 01|
+| CD summary | CD_SUMMARY_MSG | Used to give information for the head-unit on the currently selected CD (e.g. total number of tracks, total running time) | Total number of Tracks on CD: 16, Total Running Time of CD (HH:MM:SS): 01:00:00 |
+| Playing | PLAYING_MSG | Used to inform the head-unit about the current position of the playing | Track number: 01, CD Time (hour): 01, CD Time (minutes): 00, CD Time (second): 00, CD Time sector: 00, Track Time (hour): 00, Track Time (minute): 00, Track Time (second): 00, CD Time sector: 00 |
 | | | | |
-| Head-unit ON | HU_ON_MSG | Sent by the HU to acknowledge that the booting process finished successfully. | - (0x93h) |
-| Request CD info | REQUEST_CD_INFO_MSG | Sent by the HU to request information about the currently selected CD. | - (0x86h) |
-| Start play | START_PLAY_MSG | Sent by the HU to request the CDC/emulator to start playing the currently selected CD. | - (0x13h) |
-| Stop play | STOP_PLAY_MSG | Sent by the HU to request the CDC/emulator to stop playing. | - (0x19h) |
-| Pause | PAUSE_MSG | Sent by the HU to request the CDC/emulator to pause playing. | - (0x1Ch) |
+| Head-unit ON | HU_ON_MSG | Sent by the HU to acknowledge that the booting process finished successfully. | (0x93h) |
+| Request CD info | REQUEST_CD_INFO_MSG | Sent by the HU to request information about the currently selected CD. | (0x86h) |
+| Start play | START_PLAY_MSG | Sent by the HU to request the CDC/emulator to start playing the currently selected CD. | (0x13h) |
+| Stop play | STOP_PLAY_MSG | Sent by the HU to request the CDC/emulator to stop playing. | (0x19h) |
+| Pause | PAUSE_MSG | Sent by the HU to request the CDC/emulator to pause playing. | (0x1Ch) |
 
 # Audio transmission
 TODO: the description of the audio transmission goes here
