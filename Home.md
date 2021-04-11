@@ -91,6 +91,8 @@ The _Error_ state is used to indicate that some error occurred during the operat
 # Audio transmission
 TODO: the description of the audio transmission goes here
 TODO: describing how the audio is transmitted between BTmodule and WM8804 including the settings (diagrams for the data transmission can be used from WM8804 datasheet)<br/>
+![Audio transmission](https://github.com/lengyela89/Renault-BT/blob/master/Docs/Components-Audio.svg)<br/>
+
 ## Configuration of WM8804
 The configuration of WM8804 module is done during the startup of the system by the _Controller_ module via I2C interface. The following changes are made on the default settings:
 * Configuration of the clocks:
