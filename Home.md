@@ -95,6 +95,17 @@ The following simplified component diagram depicts how the audio is transmitted 
 ![Audio transmission](https://github.com/lengyela89/Renault-BT/blob/master/Docs/Components-Audio.svg)<br/>
 Within the _RenaultBT module_, the audio stream transmission is realized by two components: the _BTModule (CSRA64215)_ is responsible for handling the bluetooth communication (audio stream, commands, etc.) and for transmitting the received stream on [I2S](https://en.wikipedia.org/wiki/I%C2%B2S) interface to the _AudioModule (WM8804)_. The _AudioModule_ is responsible for transmitting the received audio stream from its _I2S_ interface to its _S/PDIF_ interface towards the head-unit. Both of them need to be configured properly in order to be able to communicate with each other on the _I2S_ interface.
 
+## Hardware interface
+### BTModule - AudioModule (I2S)
+Schematic:<br/>
+![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/BTModule-BTModule.svg)
+
+### AudioModule - Head-unit (S/PDIF)
+Schematic:<br/>
+![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/I2SToSPDIF-I2SToSPDIF.svg)
+<br/>
+![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/SPDIFOutput_buffered-I2SToSPDIF-SPDIFOutput_buffered.svg)
+
 ## Configuration of WM8804
 The configuration of WM8804 module is done during the startup of the system by the _Controller_ module via I2C interface. The following changes are made on the default settings:
 * Configuration of the clocks:
