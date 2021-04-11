@@ -91,6 +91,7 @@ The _Error_ state is used to indicate that some error occurred during the operat
 # Audio transmission
 TODO: the description of the audio transmission goes here
 TODO: describing how the audio is transmitted between BTmodule and WM8804 including the settings (diagrams for the data transmission can be used from WM8804 datasheet)<br/>
+The following simplified component diagram depicts how the audio is transmitted from the audio source to the head-unit. The audio source can be any [A2DP](https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP))-capable device (e.g. a mobile or smart device), which means that it is able to stream audio to a receiver unit (in this case to the _RenaultBT module_) via bluetooth.
 ![Audio transmission](https://github.com/lengyela89/Renault-BT/blob/master/Docs/Components-Audio.svg)<br/>
 
 ## Configuration of WM8804
