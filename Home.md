@@ -97,6 +97,7 @@ Within the _RenaultBT module_, the audio stream transmission is realized by two 
 
 ## Hardware interface
 ### BTModule - AudioModule (I2S)
+Since the _BTModule (CSRA64215)_ operates on 1.8 volts, while the _AudioModule (WM8804)_ expects at least (0.7 * DVDD) volts for high input values (in this case at least 0.7*3.3 = 2.31V), the _I2S_ output of the _BTModule_ must be translated to 3V3 voltage level. This translation is done by the _GTL2003 module_ on the _CLK, CSB and MISO outputs_.
 Schematic:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/BTModule-BTModule.svg)
 
