@@ -96,7 +96,8 @@ The following simplified component diagram depicts how the audio is transmitted 
 Within the _RenaultBT module_, the audio stream transmission is realized by two components: the _BTModule (CSRA64215)_ is responsible for handling the bluetooth communication (audio stream, commands, etc.) and for transmitting the received stream on [I2S](https://en.wikipedia.org/wiki/I%C2%B2S) interface to the _AudioModule (WM8804)_. The _AudioModule_ is responsible for transmitting the received audio stream from its _I2S_ interface to its _S/PDIF_ interface towards the head-unit. Both of them need to be configured properly in order to be able to communicate with each other on the _I2S_ interface.
 
 ## Hardware interface
-### BTModule - AudioModule (I2S)
+### BTModule - AudioModule (audio transmission on I2S interface)
+In the _BTModule_ the _SPIPCM, CLK, CSB, MOSI and MISO ports_ are shared between the _I2S_ and the _SPI_ interfaces. In order to use them for the _I2S_ communication, the _SPIPCM_ port must be connected to the ground.
 Since the _BTModule (CSRA64215)_ operates on 1.8 volts, while the _AudioModule (WM8804)_ expects at least (0.7 * DVDD) volts for high input values (in this case at least 0.7*3.3 = 2.31V), the _I2S_ output of the _BTModule_ must be translated to 3V3 voltage level. This translation is done by the _GTL2003 module_ on the _CLK, CSB and MISO outputs_.
 Schematic:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/BTModule-BTModule.svg)
