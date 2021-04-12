@@ -96,11 +96,18 @@ The following simplified component diagram depicts how the audio is transmitted 
 Within the _RenaultBT module_, the audio stream transmission is realized by two components: the _BTModule (CSRA64215)_ is responsible for handling the bluetooth communication (audio stream, commands, etc.) and for transmitting the received stream on [I2S](https://en.wikipedia.org/wiki/I%C2%B2S) interface to the _AudioModule (WM8804)_. The _AudioModule_ is responsible for transmitting the received audio stream from its _I2S_ interface to its _S/PDIF_ interface towards the head-unit. Both of them need to be configured properly in order to be able to communicate with each other on the _I2S_ interface.
 
 ## Hardware interface
-### BTModule - AudioModule (audio transmission on I2S interface)
-In the _BTModule_ the _SPIPCM, CLK, CSB, MOSI and MISO ports_ are shared between the _I2S_ and the _SPI_ interfaces. In order to use them for the _I2S_ communication, the _SPIPCM_ port must be connected to the ground.
-Since the _BTModule (CSRA64215)_ operates on 1.8 volts, while the _AudioModule (WM8804)_ expects at least (0.7 * DVDD) volts for high input values (in this case at least 0.7*3.3 = 2.31V), the _I2S_ output of the _BTModule_ must be translated to 3V3 voltage level. This translation is done by the _GTL2003 module_ on the _CLK, CSB and MISO outputs_.
+### BTModule
+#### Audio transmission on _I2S_ interface
+In the _BTModule (CSRA64215)_ the _SPIPCM, CLK, CSB, MOSI and MISO ports_ are shared between the _I2S_ and the _SPI_ interfaces. In order to use them for the _I2S_ communication, the _SPIPCM_ port must be connected to the ground. In this case, the _I2S_ interface is realized by the following ports:
+ * _CLK:_ Continuous serial clock (SCK), or also knows as bit clock (BCLK). Synchronization clock: used to indicate when a bit of data on the _SD_ port is ready to be read (triggers the read for example on rising edge).
+ * _CSB:_ Word select (WS), or also known as left-right clock (LRCLK) or frame sync (FS). Used to indicate whether the left (low level - 0) or the right (high level - 1) channel is sent currently. 
+ * _MISO:_ Serial data (SD). The PCM-encoded audio stream (left and right channel's sample alternately).
+Since the _BTModule_ operates on 1.8 volts, while the _AudioModule (WM8804)_ expects at least (0.7 * DVDD) volts for high input values (in this case at least 0.7*3.3 = 2.31V), the _I2S_ output of the _BTModule_ must be translated to 3V3 voltage level. This translation is done by the _GTL2003 module_ on the _CLK, CSB and MISO output ports_ (the reference voltage for these signals are provided by the module on port _1V8_). The translated signals (_I2S_CLK, I2S_WS and I2S_SD_OUT_) are directly connected to the _AudioModule's I2S input ports_. <br/>
 Schematic:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/BTModule-BTModule.svg)
+
+#### Configuration on _SPI_ interface
+The _BTModule_ can be configured using the _SPI_ interface, which is mapped to the _CLK, CSB, MOSI and MISO ports_. In order to use them for the _SPI_ communication, the _SPIPCM_ port must be pulled high (to 1.8 volts). For the module to be reconfigurable, the _SPIPCM, CLK, CSB and MISO ports_ are only connected by jumpers to the board, thus they can be easily disconnected and used for the _SPI_ configuration.
 
 ### AudioModule - Head-unit (S/PDIF)
 Schematic:<br/>
