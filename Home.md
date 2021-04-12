@@ -99,9 +99,10 @@ Within the _RenaultBT module_, the audio stream transmission is realized by two 
 ### BTModule
 #### Audio transmission on _I2S_ interface
 In the _BTModule (CSRA64215)_ the _SPIPCM, CLK, CSB, MOSI and MISO ports_ are shared between the _I2S_ and the _SPI_ interfaces. In order to use them for the _I2S_ communication, the _SPIPCM_ port must be connected to the ground. In this case, the _I2S_ interface is realized by the following ports:
- * _CLK:_ Continuous serial clock (SCK), or also knows as bit clock (BCLK). Synchronization clock: used to indicate when a bit of data on the _SD_ port is ready to be read (triggers the read for example on rising edge).
- * _CSB:_ Word select (WS), or also known as left-right clock (LRCLK) or frame sync (FS). Used to indicate whether the left (low level - 0) or the right (high level - 1) channel is sent currently. 
- * _MISO:_ Serial data (SD). The PCM-encoded audio stream (left and right channel's sample alternately).
+ * _CLK:_ Continuous serial clock (_SCK_), or also knows as bit clock (_BCLK_). It is used to indicate when a bit of data on the _SD_ port is ready to be read (triggers the read for example on rising edge).
+ * _CSB:_ Word select (_WS_), or also known as left-right clock (_LRCLK_) or frame sync (_FS_). Used to indicate whether the left (low level) or the right (high level) channel is sent currently. 
+ * _MISO:_ Serial data (_SD_). The PCM-encoded audio stream (left and right channel's sample alternately).
+
 Since the _BTModule_ operates on 1.8 volts, while the _AudioModule (WM8804)_ expects at least (0.7 * DVDD) volts for high input values (in this case at least 0.7*3.3 = 2.31V), the _I2S_ output of the _BTModule_ must be translated to 3V3 voltage level. This translation is done by the _GTL2003 module_ on the _CLK, CSB and MISO output ports_ (the reference voltage for these signals are provided by the module on port _1V8_). The translated signals (_I2S_CLK, I2S_WS and I2S_SD_OUT_) are directly connected to the _AudioModule's I2S input ports_. <br/>
 Schematic:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/BTModule-BTModule.svg)
