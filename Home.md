@@ -34,7 +34,7 @@ Details of the transmission:
 - parity: even
 - stop bits: 1 bit <br/>
 
-Schematic:<br/>
+Circuit diagram:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/HU_CDC_InterfaceAdapter-HU_CDC_InterfaceAdapter.svg)
 
 ## Software interface (communication protocol)
@@ -104,7 +104,8 @@ In the _BTModule_ the _SPIPCM, CLK, CSB, MOSI and MISO ports_ are shared between
  * _MISO:_ serial data (_SD_). The PCM-encoded audio stream (left and right channel's sample alternately).
 
 Since the _BTModule_ operates on 1.8 volts, while the _AudioModule (WM8804)_ expects at least (0.7 * DVDD) volts for high input values (in this case at least 0.7*3.3 = 2.31V), the _I2S_ output of the _BTModule_ must be translated to 3V3 voltage level. This translation is done by the _GTL2003 module_ on the _CLK, CSB and MISO output ports_ (the reference voltage for these signals are provided by the module on port _1V8_). The translated signals (_I2S_CLK, I2S_WS and I2S_SD_OUT_) are directly connected to the _AudioModule's I2S input ports_. <br/>
-Schematic:<br/>
+
+Circuit diagram:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/BTModule-BTModule.svg)
 
 #### Configuration on _SPI_ interface
@@ -118,14 +119,15 @@ The goal of the _AudioModule_ is to convert and transmit the incoming audio stre
  * _BCLK:_ continuous serial clock (_SCK_).
  * _LRCLK:_ word select (_WS_).
  * _DIN:_ serial data (_SD_).
-Schematic:<br/>
-![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/I2SToSPDIF-I2SToSPDIF.svg)
-<br/>
-The output of the module is on its _TX0_ port. The TTL level output signal is converted to standard _S/PDIF_ coax cable output signal (~0.6Vpp) supported by the _74HC04_ buffer (the load is on the buffer instead of the _WM8804_).
+
+Circuit diagrams:<br/>
+![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/I2SToSPDIF-I2SToSPDIF.svg)<br/>
+
+The output of the module is on its _TX0_ port. The TTL level output signal is converted to standard _S/PDIF_ coax cable output signal (~0.6Vpp) supported by the _74HC04_ buffer (the load is on the buffer instead of the _WM8804_). <br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/SPDIFOutput_buffered-I2SToSPDIF-SPDIFOutput_buffered.svg)
 
 #### Configuration on _I2C_ interface
-TODO
+TODO: Configuration process (sequence diagram)
 
 ## Configuration of WM8804
 The configuration of WM8804 module is done during the startup of the system by the _Controller_ module via I2C interface. The following changes are made on the default settings:
