@@ -96,12 +96,12 @@ The following simplified component diagram depicts how the audio is transmitted 
 Within the _RenaultBT module_, the audio stream transmission is realized by two components: the _BTModule (CSRA64215)_ is responsible for handling the bluetooth communication (audio stream, commands, etc.) and for transmitting the received stream on [I2S](https://en.wikipedia.org/wiki/I%C2%B2S) interface to the _AudioModule (WM8804)_. The _AudioModule_ is responsible for transmitting the received audio stream from its _I2S_ interface to its _S/PDIF_ interface towards the head-unit. Both of them need to be configured properly in order to be able to communicate with each other on the _I2S_ interface.
 
 ## Hardware interface
-### BTModule
+### _BTModule (CSRA64215)_
 #### Audio transmission on _I2S_ interface
-In the _BTModule (CSRA64215)_ the _SPIPCM, CLK, CSB, MOSI and MISO ports_ are shared between the _I2S_ and the _SPI_ interfaces. In order to use them for the _I2S_ communication, the _SPIPCM_ port must be connected to the ground. In this case, the _I2S_ interface is realized by the following ports:
- * _CLK:_ Continuous serial clock (_SCK_), or also knows as bit clock (_BCLK_). It is used to indicate when a bit of data on the _SD_ port is ready to be read (triggers the read for example on rising edge).
- * _CSB:_ Word select (_WS_), or also known as left-right clock (_LRCLK_) or frame sync (_FS_). Used to indicate whether the left (low level) or the right (high level) channel is sent currently. 
- * _MISO:_ Serial data (_SD_). The PCM-encoded audio stream (left and right channel's sample alternately).
+In the _BTModule_ the _SPIPCM, CLK, CSB, MOSI and MISO ports_ are shared between the _I2S_ and the _SPI_ interfaces. In order to use them for the _I2S_ communication, the _SPIPCM_ port must be connected to the ground. In this case, the _I2S_ interface is realized by the following ports:
+ * _CLK:_ continuous serial clock (_SCK_), or also knows as bit clock (_BCLK_). It is used to indicate when a bit of data on the _SD_ port is ready to be read (triggers the read for example on rising edge).
+ * _CSB:_ word select (_WS_), or also known as left-right clock (_LRCLK_) or frame sync (_FS_). Used to indicate whether the left (low level) or the right (high level) channel is sent currently. 
+ * _MISO:_ serial data (_SD_). The PCM-encoded audio stream (left and right channel's sample alternately).
 
 Since the _BTModule_ operates on 1.8 volts, while the _AudioModule (WM8804)_ expects at least (0.7 * DVDD) volts for high input values (in this case at least 0.7*3.3 = 2.31V), the _I2S_ output of the _BTModule_ must be translated to 3V3 voltage level. This translation is done by the _GTL2003 module_ on the _CLK, CSB and MISO output ports_ (the reference voltage for these signals are provided by the module on port _1V8_). The translated signals (_I2S_CLK, I2S_WS and I2S_SD_OUT_) are directly connected to the _AudioModule's I2S input ports_. <br/>
 Schematic:<br/>
@@ -110,11 +110,22 @@ Schematic:<br/>
 #### Configuration on _SPI_ interface
 The _BTModule_ can be configured using the _SPI_ interface, which is mapped to the _CLK, CSB, MOSI and MISO ports_. In order to use them for the _SPI_ communication, the _SPIPCM_ port must be pulled high (to 1.8 volts). For the module to be reconfigurable, the _SPIPCM, CLK, CSB and MISO ports_ are only connected by jumpers to the board, thus they can be easily disconnected and used for the _SPI_ configuration.
 
-### AudioModule - Head-unit (S/PDIF)
+USB SPI programmer and debugger for CSR BlueCore bluetooth chips can be found [here](https://github.com/lorf/csr-spi-ftdi) (DIY, based on FTDI FT232R USB to UART converter chip).
+
+### _AudioModule (WM8804)_
+#### Audio transmission to the head-unit on _S/PDIF_ interface
+The goal of the _AudioModule_ is to convert and transmit the incoming audio stream from its _I2S_ interface to its _S/PDIF_ interface towards the head-unit. The following ports are used for the _I2S_ communication:
+ * _BCLK:_ continuous serial clock (_SCK_).
+ * _LRCLK:_ word select (_WS_).
+ * _DIN:_ serial data (_SD_).
 Schematic:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/I2SToSPDIF-I2SToSPDIF.svg)
 <br/>
+The output of the module is on its _TX0_ port. The TTL level output signal is converted to standard _S/PDIF_ coax cable output signal (~0.6Vpp) supported by the _74HC04_ buffer (the load is on the buffer instead of the _WM8804_).
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/SPDIFOutput_buffered-I2SToSPDIF-SPDIFOutput_buffered.svg)
+
+#### Configuration on _I2C_ interface
+TODO
 
 ## Configuration of WM8804
 The configuration of WM8804 module is done during the startup of the system by the _Controller_ module via I2C interface. The following changes are made on the default settings:
