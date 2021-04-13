@@ -123,7 +123,7 @@ The goal of the _AudioModule_ is to convert and transmit the incoming audio stre
 Circuit diagrams:<br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/I2SToSPDIF-I2SToSPDIF.svg)<br/>
 
-The output of the module is on its _TX0_ port. The TTL level output signal is converted to standard _S/PDIF_ coax cable output signal (~0.6Vpp) supported by the _74HC04_ buffer (the load is on the buffer instead of the _WM8804_). <br/>
+The output of the module is on its _TX0_ port. The TTL level output signal is converted to standard _S/PDIF_ coax cable output signal (~0.6Vpp) supported by the _74HC04_ buffer (this way the load is on the buffer instead of the _WM8804_). <br/>
 ![HU_CDC_InterfaceAdapter](https://github.com/lengyela89/Renault-BT/blob/master/Schematics/export/SPDIFOutput_buffered-I2SToSPDIF-SPDIFOutput_buffered.svg)
 
 #### Configuration on _I2C_ interface
